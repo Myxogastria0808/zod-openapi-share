@@ -1,6 +1,6 @@
 {
   "name": "zod-openapi-share",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "This package is an extension package for @hono/zod-openapi.",
   "keywords": [
     "@hono/zod-openapi",
@@ -67,6 +67,6 @@
     "@hono/zod-openapi": "catalog:",
     "hono": "catalog:"
   },
-  "packageManager": "pnpm@11.12.0"
+  "packageManager": "pnpm@12.30.1"
 }
 
