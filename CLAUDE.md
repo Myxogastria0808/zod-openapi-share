@@ -58,7 +58,7 @@ Vitest with `--typecheck` flag; coverage via `@vitest/coverage-v8`. Tests live a
 
 GitHub Actions runs `test.yaml` on pull requests and on `main`, and `docs.yaml` deploys TypeDoc and the test reports to GitHub Pages.
 
-Renovate automerges updates, and `release.yaml` publishes to npm after a manual approval. The policy, its reasons and the required settings are in [.github/WORKFLOW.md](.github/WORKFLOW.md). Read it before changing `renovate.json`, `pnpm-workspace.yaml` or anything in `.github/workflows/`, and keep it in sync with those files.
+Renovate automerges updates, `flake-update.yaml` updates `flake.lock` every week, and `release.yaml` publishes to npm after a manual approval. The policy, its reasons and the required settings are in [.github/WORKFLOW.md](.github/WORKFLOW.md). Read it before changing `renovate.json`, `pnpm-workspace.yaml` or anything in `.github/workflows/`, and keep it in sync with those files.
 
 ### Code Style
 
