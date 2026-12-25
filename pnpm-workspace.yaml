@@ -7,6 +7,12 @@ allowBuilds:
   sharp: true
   workerd: true
 
+# Refuse versions published less than 3 days ago, including transitive dependencies (minutes)
+minimumReleaseAge: 4320
+# Security fixes only
+minimumReleaseAgeExclude:
+  - hono@4.13.28
+
 catalog:
   '@hono/zod-openapi': ^1.4.0
   hono: ^4.12.29

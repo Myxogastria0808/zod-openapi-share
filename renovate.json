@@ -1,9 +1,45 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:base"],
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "timezone": "Asia/Tokyo",
-  "dependencyDashboard": false,
+  "dependencyDashboard": { "enabled": false },
   "prConcurrentLimit": 0,
   "schedule": ["* 0 * * *"],
-  "automergeSchedule": ["* * * * 6"]
+  "automerge": true,
+  "automergeSchedule": ["* * * * 6"],
+  "platformAutomerge": false,
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "lockFileMaintenance": { "enabled": true },
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "labels": ["security"],
+    "automerge": true,
+    "automergeSchedule": ["at any time"],
+    "minimumReleaseAge": null
+  },
+  "toolSettings": {
+    "minimumReleaseAgeExcludeSecurityUpdates": true
+  },
+  "packageRules": [
+    {
+      "description": "Reach users of this package through dependencies/peerDependencies: keep supporting the old major version",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["@hono/zod-openapi", "hono"],
+      "rangeStrategy": "widen"
+    },
+    {
+      "description": "Only their range changes reach users, so only those bump the version (which triggers a release). bumpVersion does not work with pnpm catalogs",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["@hono/zod-openapi", "hono"],
+      "matchUpdateTypes": ["major"],
+      "bumpVersions": [
+        {
+          "filePatterns": ["package/package.json"],
+          "matchStrings": ["\"version\":\\s*\"(?<version>[^\"]+)\""],
+          "bumpType": "patch"
+        }
+      ]
+    }
+  ]
 }
