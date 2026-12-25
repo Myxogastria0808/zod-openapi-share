@@ -24,6 +24,12 @@ Dependency updates are merged automatically. When the version in `package/packag
 - If a package is added to `dependencies` or `peerDependencies`, add it to both `packageRules` in `renovate.json`. `bumpVersion` does not work with pnpm catalogs, so the rules use `bumpVersions`.
 - If `test` fails, the pull request stays open and is handled by hand.
 
+## Updates of `flake.lock`
+
+The [`flake-update` workflow](workflows/flake-update.yaml) runs `nix flake update` every Wednesday, separately from Renovate. It pushes the update to the branch `flake-update`, runs the `test` workflow there, and pushes the commit to `main` only if the tests pass. There is no pull request and no release. If it fails, `main` stays as it is and the next run tries again.
+
+There is no waiting period for these updates. The job which can publish does not use Nix.
+
 ## What pnpm rejects
 
 [`pnpm-workspace.yaml`](../pnpm-workspace.yaml) makes pnpm refuse versions younger than 3 days, including transitive packages. Renovate adds security fixes to `minimumReleaseAgeExclude`, so they can be installed immediately.
