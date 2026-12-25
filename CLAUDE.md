@@ -54,6 +54,12 @@ The monorepo has three workspaces: `package/` (the published library), `examples
 
 Vitest with `--typecheck` flag; coverage via `@vitest/coverage-v8`. Tests live alongside source (`*.test.ts`).
 
+### CI/CD
+
+GitHub Actions runs `test.yaml` on pull requests and on `main`, and `docs.yaml` deploys TypeDoc and the test reports to GitHub Pages.
+
+Renovate automerges updates, and `release.yaml` publishes to npm after a manual approval. The policy, its reasons and the required settings are in [.github/WORKFLOW.md](.github/WORKFLOW.md). Read it before changing `renovate.json`, `pnpm-workspace.yaml` or anything in `.github/workflows/`, and keep it in sync with those files.
+
 ### Code Style
 
 Prettier is configured: 120-char line width, 2-space indent, single quotes, trailing commas (ES5), semicolons.
