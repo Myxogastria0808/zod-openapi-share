@@ -8,7 +8,7 @@ Dependency updates are merged automatically. When the version in `package/packag
 2. The [`test` workflow](workflows/test.yaml) runs the tests and the build, type checks the examples, and generates TypeDoc and the test reports.
 3. Renovate merges the pull request if `test` passes. This includes major updates.
 4. On `main`, if the version in `package/package.json` is not on npm yet, the [`release` workflow](workflows/release.yaml) tests and builds the package, and shows the difference to the published version in its run summary.
-5. A maintainer checks the difference and approves the `npm` deployment in that run. The workflow then publishes to npm and creates the GitHub release.
+5. A maintainer checks the difference and approves the `npm` deployment in that run. Discord gets a message with the link when the approval is due. The workflow then publishes to npm and creates the GitHub release.
 
 ## When updates are merged
 
@@ -28,6 +28,8 @@ Dependency updates are merged automatically. When the version in `package/packag
 
 [`pnpm-workspace.yaml`](../pnpm-workspace.yaml) makes pnpm refuse versions younger than 3 days, including transitive packages. Renovate adds security fixes to `minimumReleaseAgeExclude`, so they can be installed immediately.
 
+When Renovate updates `pnpm-lock.yaml`, it passes its own 7 days to pnpm (`minimumReleaseAgePackageManagerSync` in `renovate.json`). Without that option, the weekly refresh would wait forever, because Renovate has no publication date to check for it.
+
 If `test` fails with `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`, rerun the job once the version is old enough, or use an older version. Do not relax the setting.
 
 Security fixes skip the waiting period, so a compromised fix could be merged. The approval before publishing keeps it from reaching users.
@@ -40,13 +42,13 @@ Change the version in `package/package.json` and push it to `main`. Then approve
 
 **Trusted Publisher.** npm accepts releases from this workflow without a stored API token. Configured at <https://www.npmjs.com/package/zod-openapi-share/access>:
 
-| Field                | Value             |
-| -------------------- | ----------------- |
-| Organization or user | `Myxogastria0808` |
-| Repository           | `zod-openapi-share`   |
-| Workflow filename    | `release.yaml`    |
-| Environment name     | `npm`             |
-| Allowed actions      | `npm publish`     |
+| Field                | Value               |
+| -------------------- | ------------------- |
+| Organization or user | `Myxogastria0808`   |
+| Repository           | `zod-openapi-share` |
+| Workflow filename    | `release.yaml`      |
+| Environment name     | `npm`               |
+| Allowed actions      | `npm publish`       |
 
 Renaming the workflow file or the environment breaks publishing until this is changed too.
 
@@ -56,7 +58,9 @@ Renaming the workflow file or the environment breaks publishing until this is ch
 
 **Dependabot alerts.** Enabled, because Renovate reads them to find security fixes. Dependabot itself does not open pull requests.
 
-**Secrets.** None are stored. The code of the dependencies never runs in the job which can publish.
+**Discord.** The secret `DISCORD_WEBHOOK_URL` is the webhook URL without `/github` at the end. The webhook in the repository settings cannot announce pending approvals, because Discord does not support that event. Without the secret, releases work but are not announced.
+
+**Secrets.** Only `DISCORD_WEBHOOK_URL` is stored, and only the `notify` job gets it. The code of the dependencies never runs in that job or in the job which can publish.
 
 ## If a release fails
 
