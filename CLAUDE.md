@@ -11,8 +11,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 All commands are run from the repository root unless noted.
 
 ### Package (library)
+
 ```bash
 pnpm package:build       # Build the library (tsup → dist/)
+pnpm package:typecheck   # Type check the library
 pnpm package:test        # Run tests with type checking
 pnpm package:coverage    # Run tests with coverage report
 pnpm package:ui          # Run tests with Vitest UI
@@ -20,12 +22,14 @@ pnpm package:typedoc     # Generate TypeDoc documentation
 ```
 
 ### Examples
+
 ```bash
 pnpm examples:nodejs:dev                    # Start Node.js example in watch mode
 pnpm examples:cloudflare-workers:dev        # Start Cloudflare Workers example
 ```
 
 ### Running a single test file
+
 ```bash
 cd package && pnpm exec vitest run --typecheck src/lib/schema.test.ts
 ```
@@ -63,3 +67,5 @@ Renovate automerges updates, `flake-update.yaml` updates `flake.lock` every week
 ### Code Style
 
 Prettier is configured: 120-char line width, 2-space indent, single quotes, trailing commas (ES5), semicolons.
+
+lefthook runs the type check, Prettier, the build and gitleaks before every commit (`lefthook.yml`), and `lefthook.yaml` runs them in CI.

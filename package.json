@@ -4,6 +4,7 @@
     "package:pub": "pnpm -C package pub",
     "package:unpub": "pnpm -C package unpub",
     "package:build": "pnpm -C package build",
+    "package:typecheck": "pnpm -C package typecheck",
     "package:typedoc": "pnpm -C package typedoc",
     "package:test": "pnpm -C package test",
     "package:coverage": "pnpm -C package coverage",
@@ -15,7 +16,8 @@
     "examples:cloudflare-workers:dev": "pnpm -C examples/cloudflare-workers dev",
     "examples:cloudflare-workers:deploy": "pnpm -C examples/cloudflare-workers deploy",
     "examples:cloudflare-workers:cf-typegen": "pnpm -C examples/cloudflare-workers cf-typegen",
-    "examples:cloudflare-workers:openapi": "pnpm -C examples/cloudflare-workers openapi"
+    "examples:cloudflare-workers:openapi": "pnpm -C examples/cloudflare-workers openapi",
+    "prepare": "lefthook install"
   },
   "packageManager": "pnpm@12.30.1",
   "devDependencies": {
@@ -26,6 +28,8 @@
     "@vitest/coverage-v8": "catalog:package",
     "@vitest/ui": "catalog:package",
     "hono": "catalog:",
+    "lefthook": "^2.3.3",
+    "prettier": "^3.10.3",
     "tsup": "catalog:package",
     "tsx": "catalog:",
     "typedoc": "catalog:package",

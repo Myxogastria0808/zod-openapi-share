@@ -98,12 +98,13 @@ export type DuplicateStatusCode<
   Elm extends UserDefinedStatusCode<ResponsesConfig>,
   Arr extends Readonly<Elm[]>,
   Seen extends Readonly<Elm[]> = [],
-  Duplication extends Readonly<Elm[]> = []
-> = Arr extends Readonly<[infer Head extends Elm, ...infer Tail extends Elm[]]>
-  ? Head extends Seen[number]
-    ? DuplicateStatusCode<Elm, Tail, Seen, [...Duplication, Head]>
-    : DuplicateStatusCode<Elm, Tail, [...Seen, Head], Duplication>
-  : Duplication;
+  Duplication extends Readonly<Elm[]> = [],
+> =
+  Arr extends Readonly<[infer Head extends Elm, ...infer Tail extends Elm[]]>
+    ? Head extends Seen[number]
+      ? DuplicateStatusCode<Elm, Tail, Seen, [...Duplication, Head]>
+      : DuplicateStatusCode<Elm, Tail, [...Seen, Head], Duplication>
+    : Duplication;
 
 /**
  * The type that checks for duplicates in a tuple. \
@@ -119,12 +120,13 @@ export type DuplicateStatusCode<
 export type UniqueTuple<
   Elm extends UserDefinedStatusCode<ResponsesConfig>,
   Arr extends Readonly<Elm[]>,
-  Seen extends Readonly<Elm[]> = []
-> = Arr extends Readonly<[infer Head extends Elm, ...infer Tail extends Elm[]]>
-  ? Head extends Seen[number]
-    ? never
-    : Readonly<[Head, ...UniqueTuple<Elm, Tail, [...Seen, Head]>]>
-  : Arr;
+  Seen extends Readonly<Elm[]> = [],
+> =
+  Arr extends Readonly<[infer Head extends Elm, ...infer Tail extends Elm[]]>
+    ? Head extends Seen[number]
+      ? never
+      : Readonly<[Head, ...UniqueTuple<Elm, Tail, [...Seen, Head]>]>
+    : Arr;
 
 /**
  * The type that if Elm satisfies `Elm extends never`, it returns zod-openapi-share defined error type (`{ __error: 'Status codes have to be unique.'; __duplicate_status_codes: DuplicateStatusCode<Elm, T>;}`); otherwise, it returns `Arr`.
@@ -134,15 +136,13 @@ export type UniqueTuple<
  * @template T - The tuple type to check for uniqueness (T extends Readonly<Elm[]>).
  * @extends {Readonly<Elm[]>}
  */
-export type NeverWrapper<Elm extends UserDefinedStatusCode<ResponsesConfig>, T extends Readonly<Elm[]>> = UniqueTuple<
-  Elm,
-  T
-> extends never
-  ? {
-      __error: 'Status codes have to be unique.';
-      __duplicate_status_codes: DuplicateStatusCode<Elm, T>;
-    }
-  : UniqueTuple<Elm, T>;
+export type NeverWrapper<Elm extends UserDefinedStatusCode<ResponsesConfig>, T extends Readonly<Elm[]>> =
+  UniqueTuple<Elm, T> extends never
+    ? {
+        __error: 'Status codes have to be unique.';
+        __duplicate_status_codes: DuplicateStatusCode<Elm, T>;
+      }
+    : UniqueTuple<Elm, T>;
 
 /**
  * The type that merges the `responses` property of a route config with user-defined status codes.
@@ -157,7 +157,7 @@ export type NeverWrapper<Elm extends UserDefinedStatusCode<ResponsesConfig>, T e
 export type MergeRouteResponses<
   R extends RouteConfig,
   M extends ResponsesConfig,
-  T extends Readonly<UserDefinedStatusCode<M>[]>
+  T extends Readonly<UserDefinedStatusCode<M>[]>,
 > = Omit<R, 'responses'> & {
   responses: NonNullable<R['responses']> & Pick<M, T[number]>;
 };
