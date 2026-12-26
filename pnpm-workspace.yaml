@@ -4,6 +4,8 @@ packages:
 
 allowBuilds:
   esbuild: true
+  # the prepare script installs the hooks
+  lefthook: false
   sharp: true
   workerd: true
 

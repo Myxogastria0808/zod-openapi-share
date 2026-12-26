@@ -1,0 +1,5 @@
+pnpm-lock.yaml
+
+# Generated
+examples/*/openapi.json
+examples/cloudflare-workers/worker-configuration.d.ts

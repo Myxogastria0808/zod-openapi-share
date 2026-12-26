@@ -45,6 +45,7 @@
     "pub": "pnpm publish --access=public",
     "unpub": "pnpm unpublish  zod-openapi-share@${npm_config_v}",
     "build": "tsup",
+    "typecheck": "tsc --noEmit --skipLibCheck",
     "typedoc": "typedoc",
     "test": "vitest run --typecheck",
     "coverage": "vitest run --coverage --typecheck",
