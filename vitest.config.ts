@@ -10,6 +10,7 @@ export default defineConfig({
       include: ['src/**/*'],
     },
     // @vitest/ui
-    reporters: ['default', 'html'],
+    // docs.yaml publishes package/html (Vitest 5 writes to .vitest by default)
+    reporters: ['default', ['html', { outputDir: 'html' }]],
   },
 });
