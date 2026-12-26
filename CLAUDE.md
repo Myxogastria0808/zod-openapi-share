@@ -11,6 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 All commands are run from the repository root unless noted.
 
 ### Package (library)
+
 ```bash
 pnpm package:build       # Build the library (tsup → dist/)
 pnpm package:typecheck   # Type check the library
@@ -21,12 +22,14 @@ pnpm package:typedoc     # Generate TypeDoc documentation
 ```
 
 ### Examples
+
 ```bash
 pnpm examples:nodejs:dev                    # Start Node.js example in watch mode
 pnpm examples:cloudflare-workers:dev        # Start Cloudflare Workers example
 ```
 
 ### Running a single test file
+
 ```bash
 cd package && pnpm exec vitest run --typecheck src/lib/schema.test.ts
 ```

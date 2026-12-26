@@ -47,5 +47,4 @@ https://github.com/Myxogastria0808/zod-openapi-share/tree/main/examples/
 >
 > I recommend that you look at the documentation at [typedoc](https://myxogastria0808.github.io/zod-openapi-share/).
 
-
 https://deepwiki.com/Myxogastria0808/zod-openapi-share/

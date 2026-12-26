@@ -145,8 +145,8 @@ const rootPostRoute = createRoute({
     // <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< //
   },
 });
-
 ```
+
 </details>
 
 <details>
@@ -260,6 +260,7 @@ const rootPostRoute = route.createSchema(
   [400, 500]
 );
 ```
+
 </details>
 
 ## How to Use
@@ -322,7 +323,6 @@ export const route = new ZodOpenAPISchema({
     content: { 'application/json': { schema: errorResponseSchema } },
   },
 } as const);
-
 ```
 
 3. Create RouteConfig Type Object
@@ -372,7 +372,6 @@ export const rootRoute = route.createSchema(
   },
   [400, 500]
 );
-
 ```
 
 4. Insert `root` Variable Into Hono `app` Instance
@@ -454,7 +453,6 @@ export const api = () => {
 
   return app;
 };
-
 ```
 
 5. Define `serve` (Define Entry Point)
@@ -476,7 +474,6 @@ serve(
     console.log(`Server is running on http://localhost:${info.port}`);
   }
 );
-
 ```
 
 6. Define Generate OpenAPI Document Program
@@ -502,7 +499,6 @@ const json = JSON.stringify(docs, null, 2);
 
 fs.writeFileSync('./openapi.json', json);
 console.log(json);
-
 ```
 
 7. Add generate openapi.json `scripts` to package.json
@@ -514,11 +510,11 @@ console.log(json);
   "name": "example",
   "type": "module",
   "private": true,
-    "scripts": {
+  "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "openapi": "tsx src/openapi.ts" // Add this script for generating OpenAPI document
+    "openapi": "tsx src/openapi.ts", // Add this script for generating OpenAPI document
   },
   // [Omitted]
 }
